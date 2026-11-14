@@ -1,5 +1,8 @@
 #!/bin/sh
 set -eu
-upower -b > /dev/null 2>&1 \
-    && ! grep --line-regexp 1 /sys/class/power_supply/AC*/online > /dev/null 2>&1 \
-    && systemctl suspend-then-hibernate
+# Ask upowerd whether the system runs on battery. It answers "b true" or
+# "b false"; if upowerd cannot be reached, stay awake.
+if busctl get-property org.freedesktop.UPower /org/freedesktop/UPower \
+        org.freedesktop.UPower OnBattery 2>/dev/null | grep -qx 'b true'; then
+    systemctl suspend-then-hibernate
+fi
