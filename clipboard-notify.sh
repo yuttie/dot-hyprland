@@ -19,5 +19,8 @@ esac
 
 # Each copy gets its own notification: replacing the previous one would
 # leave the screen unchanged, so a repeated copy would give no feedback.
+# For the same reason the x-dedupe hint opts out of the duplicate
+# suppression in ~/.config/swaync/dedupe.sh, which would otherwise close
+# a copy made within 5 seconds of the previous one.
 exec notify-send --app-name Clipboard --icon edit-copy --transient \
-    --expire-time 1500 'Copied to clipboard'
+    --expire-time 1500 --hint string:x-dedupe:off 'Copied to clipboard'
