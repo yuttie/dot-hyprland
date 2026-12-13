@@ -8,8 +8,20 @@
 # script with --notify on every clipboard change.
 set -eu
 
+# wl-paste also runs the command as soon as it starts, for whatever the
+# clipboard already holds, and that is not a copy. So before turning into
+# wl-paste, the watcher leaves a marker named after its PID, and the first
+# run, a child of that same process, removes the marker instead of
+# notifying.
+marker=$XDG_RUNTIME_DIR/clipboard-notify
+
 if [ "${1-}" != --notify ]; then
+    : >"$marker.$$"
     exec wl-paste --watch "$0" --notify
+fi
+
+if rm "$marker.$PPID" 2>/dev/null; then
+    exit 0
 fi
 
 # Emptying the clipboard is not a copy.
