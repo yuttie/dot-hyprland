@@ -71,6 +71,9 @@ hl.on("hyprland.start", function()
     -- Polkit agent
     hl.exec_cmd("sh -c '[ -x /usr/libexec/hyprpolkitagent ] && exec /usr/libexec/hyprpolkitagent || exec /usr/lib/hyprpolkitagent/hyprpolkitagent'")
 
+    -- Clipboard copy notification
+    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/clipboard-notify.sh")
+
     hl.exec_cmd("fcitx5 -dr")
     hl.exec_cmd("waybar")
 
