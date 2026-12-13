@@ -17,9 +17,7 @@ case "${CLIPBOARD_STATE-}" in
     nil | clear) exit 0 ;;
 esac
 
-# The synchronous hint makes repeated copies replace the previous
-# notification instead of stacking.
+# Each copy gets its own notification: replacing the previous one would
+# leave the screen unchanged, so a repeated copy would give no feedback.
 exec notify-send --app-name Clipboard --icon edit-copy --transient \
-    --expire-time 1500 \
-    --hint string:x-canonical-private-synchronous:clipboard-copy \
-    'Copied to clipboard'
+    --expire-time 1500 'Copied to clipboard'
