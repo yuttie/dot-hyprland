@@ -548,10 +548,14 @@ hl.gesture({
 -- Screen capture
 local grimblast = "grimblast --notify save"
 local cwebp = "cwebp -lossless -q 100 -m 6 -mt"
+local selectArea = os.getenv("HOME") .. "/.config/hypr/select-area.sh"
 bind({         "Print"},            hl.dsp.exec_cmd(grimblast .. " screen - | " .. cwebp .. " -o ~/Pictures/screen_$(date +%Y-%m-%d-%H%M%S).webp -- -"))
 bind({mainMod, "Print"},            hl.dsp.exec_cmd(grimblast .. " output - | " .. cwebp .. " -o ~/Pictures/output_$(date +%Y-%m-%d-%H%M%S).webp -- -"))
 bind({         "SHIFT", "Print"},   hl.dsp.exec_cmd(grimblast .. " active - | " .. cwebp .. " -o ~/Pictures/active_$(date +%Y-%m-%d-%H%M%S).webp -- -"))
-bind({         "CONTROL", "Print"}, hl.dsp.exec_cmd(grimblast .. " area   - | " .. cwebp .. " -o ~/Pictures/area_$(date +%Y-%m-%d-%H%M%S).webp   -- -"))
+-- grimblast also offers the windows on hidden workspaces that have a name
+bind({         "CONTROL", "Print"}, hl.dsp.exec_cmd(
+    'area=$(' .. selectArea .. ') && file=~/Pictures/area_$(date +%Y-%m-%d-%H%M%S).webp && ' ..
+    'grim -g "$area" - | ' .. cwebp .. ' -o "$file" -- - && notify-send -t 3000 "Screenshot of area" "${file##*/}"'))
 -- OCR. Each step runs only if the previous one succeeded, because wl-copy
 -- clears the clipboard when it gets no input. Without
 -- preserve_interword_spaces, Tesseract puts spaces inside Japanese text.
