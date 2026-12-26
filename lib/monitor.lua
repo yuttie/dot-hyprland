@@ -1,19 +1,22 @@
 local M = {}
 
-local function count_other_monitors(target)
-    local n = 0
+---Tell whether a monitor other than the target is active
+---@param target string
+---@return boolean
+function M.has_other(target)
     for _, mon in ipairs(hl.get_monitors()) do
-        if mon.name ~= target then
-            n = n + 1
+        -- FALLBACK is a virtual monitor that Hyprland adds when no other is left
+        if mon.name ~= target and mon.name ~= "FALLBACK" then
+            return true
         end
     end
-    return n
+    return false
 end
 
 ---@param target string
 ---@return boolean ok
 function M.disable(target)
-    if count_other_monitors(target) == 0 then
+    if not M.has_other(target) then
         return false
     end
     hl.monitor({ output = target, disabled = true })
