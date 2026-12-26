@@ -664,7 +664,7 @@ hl.window_rule({ float = true, match = { class = "^(file-.*)$", title = "^(Expor
 -- Games
 hl.window_rule({ workspace = "game", match = { class = "^(steam)$" } })
 hl.window_rule({ workspace = "game", match = { title = "^(Steam)$" } })
-hl.window_rule({ tag = "+game", match = { class = "^(Minecraft)" } })
+hl.window_rule({ tag = "+game", match = { class = "^Minecraft.*" } })
 hl.window_rule({ tag = "+game", match = { class = "^(steam_app_1808500)$" } })  -- ARC Raiders
 hl.window_rule({ tag = "+game", match = { class = "^(steam_app_949230)$" } })  -- Cities: Skylines II
 hl.window_rule({ tag = "+game", match = { class = "^(steam_app_526870)$" } })  -- Satisfactory
