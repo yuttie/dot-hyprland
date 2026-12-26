@@ -651,9 +651,9 @@ hl.window_rule({ float = true, match = { class = "^(hyprland-share-picker)$" } }
 hl.window_rule({ float = true, match = { class = "^(org.gnome.Calculator)$" } })
 hl.window_rule({ float = true, match = { class = "^(org.pipewire.Helvum)$" } })
 hl.window_rule({ float = true, match = { title = "^(New Text Note — Okular)$" } })
-hl.window_rule({ float = true, match = { class = "^(blender-5.0)$" } })
+hl.window_rule({ float = true, match = { class = "^blender(-.*)?$" } })
 hl.window_rule({ float = true, match = { class = "^(wdisplays)$" } })
-hl.window_rule({ float = true, match = { class = "^(geeqie)$", title = "(Move - Geeqie)" } })
+hl.window_rule({ float = true, match = { class = "^(org.geeqie.Geeqie)$", title = "(Move - Geeqie)" } })
 hl.window_rule({ float = true, match = { class = "^(nemo)$", title = "^(.*Properties)$" } })
 hl.window_rule({ float = true, match = { class = "^(org.inkscape.Inkscape)$", title = "(SVG Input)" } })
 hl.window_rule({ float = true, match = { class = "^()$", title = "(Picture in picture)" } })  -- Chrome's picture in picture window
@@ -664,7 +664,7 @@ hl.window_rule({ float = true, match = { class = "^(file-.*)$", title = "^(Expor
 -- Games
 hl.window_rule({ workspace = "game", match = { class = "^(steam)$" } })
 hl.window_rule({ workspace = "game", match = { title = "^(Steam)$" } })
-hl.window_rule({ tag = "+game", match = { class = "^(Minecraft)" } })
+hl.window_rule({ tag = "+game", match = { class = "^Minecraft.*" } })
 hl.window_rule({ tag = "+game", match = { class = "^(steam_app_1808500)$" } })  -- ARC Raiders
 hl.window_rule({ tag = "+game", match = { class = "^(steam_app_949230)$" } })  -- Cities: Skylines II
 hl.window_rule({ tag = "+game", match = { class = "^(steam_app_526870)$" } })  -- Satisfactory
