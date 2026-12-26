@@ -24,6 +24,9 @@
             - `test`
         - Put `!` immediately before the colon for a breaking change.
 - In the subject and body, record any numbers you measured when they matter to the change.
+- Write every commit message, including that of a merge commit, for someone who reads it later and knows only the repository.
+    - Do not refer to the conversation, to attempts that were never committed, or to anything outside the repository that the message does not explain.
+    - Do not describe a change from a state that the history does not contain, such as "no longer needs a patch" when no commit ever contained the patch.
 - Wrap the commit body at approximately 72 columns.
 - The rules in this file win over past commit messages; consult those only where these rules leave a case ambiguous.
 - Append an `Assisted-by:` trailer naming yourself — the agent, and the model behind it when that is what identifies you.
