@@ -541,7 +541,6 @@ hl.gesture({
     direction = "vertical",
     mods = mainMod,
     action = {
-        start  = function(e) cursor.zoom(zoom_coef ^ (-0.025 * e.delta.y)) end,
         update = function(e) cursor.zoom(zoom_coef ^ (-0.025 * e.delta.y)) end,
     },
 })
