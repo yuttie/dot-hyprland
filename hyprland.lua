@@ -448,7 +448,11 @@ bind({mainMod, "Zenkaku_Hankaku"}, hl.dsp.exec_cmd("killall fcitx5; fcitx5 -dr")
 
 -- Session
 bind({mainMod, "CONTROL", "X"}, hl.dsp.exec_cmd("loginctl lock-session"))
-bind({mainMod, "CONTROL", "Q"}, hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+-- Cancel comes first, so that a stray Enter does not end the session
+bind({mainMod, "CONTROL", "Q"}, hl.dsp.exec_cmd(
+    "choice=$(printf 'Cancel\\nExit Hyprland\\n' | " .. rofi .. " -dmenu -i -no-custom -l 2 -p 'Exit Hyprland?'); " ..
+    "if [ \"$choice\" = 'Exit Hyprland' ]; then " ..
+    "if command -v hyprshutdown >/dev/null 2>&1; then hyprshutdown; else hyprctl dispatch 'hl.dsp.exit()'; fi; fi"))
 
 -- Monitor
 bind({mainMod, "comma"},            hl.dsp.focus({ monitor = "l" }))
