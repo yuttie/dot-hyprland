@@ -1,0 +1,11 @@
+# Settings of each machine, kept in a separate repository
+/host
+
+# Lua type definitions, a link to the copy that Hyprland installs
+/hl.meta.lua
+
+# Working copies that Claude Code makes for its agents
+/.claude/worktrees/
+
+# Vim sessions
+/Session.vim
