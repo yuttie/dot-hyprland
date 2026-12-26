@@ -723,5 +723,7 @@ hl.workspace_rule({ workspace = "s[true]", gaps_in = 24, gaps_out = 48 })
 ----------------------------
 --- HOST-SPECIFIC CONFIG ---
 ----------------------------
+-- host/ is a separate repository, which this one ignores. It must have a file
+-- named <hostname>.lua for each machine, or this fails to load
 local host = require("lib.host")
 require("host." .. host.get_hostname())
