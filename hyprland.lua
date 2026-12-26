@@ -246,8 +246,6 @@ hl.config({
             render_titles = true,
             text_offset = 0,
             text_padding = 6,
-            rounding = 10,
-            round_only_edges = true,
             gradient_rounding = 10,
             gradient_round_only_edges = true,
             text_color = "rgba(000000cc)",
