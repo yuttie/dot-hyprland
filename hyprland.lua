@@ -709,6 +709,8 @@ hl.window_rule({ no_blur = true, match = { class = "^()$", title = "^()$" } })  
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0 })
 hl.layer_rule({ match = { namespace = "rofi" }, dim_around = true, blur = true, ignore_alpha = 0, animation = "fade" })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, dim_around = true, animation = "slide right" })
+-- slurp. If its selection border faded out, it would appear in the screenshot
+hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
 
 -- Workspace rules
 hl.workspace_rule({ workspace = "s[true]", gaps_in = 24, gaps_out = 48 })
