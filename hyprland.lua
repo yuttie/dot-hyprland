@@ -651,7 +651,7 @@ hl.window_rule({ float = true, match = { class = "^(hyprland-share-picker)$" } }
 hl.window_rule({ float = true, match = { class = "^(org.gnome.Calculator)$" } })
 hl.window_rule({ float = true, match = { class = "^(org.pipewire.Helvum)$" } })
 hl.window_rule({ float = true, match = { title = "^(New Text Note — Okular)$" } })
-hl.window_rule({ float = true, match = { class = "^(blender-5.0)$" } })
+hl.window_rule({ float = true, match = { class = "^blender(-.*)?$" } })
 hl.window_rule({ float = true, match = { class = "^(wdisplays)$" } })
 hl.window_rule({ float = true, match = { class = "^(org.geeqie.Geeqie)$", title = "(Move - Geeqie)" } })
 hl.window_rule({ float = true, match = { class = "^(nemo)$", title = "^(.*Properties)$" } })
