@@ -55,7 +55,7 @@ local menu       = rofi .. " -modi drun##run -show drun -show-icons -drun-show-a
 hl.on("hyprland.start", function()
     -- Import specific environment variables into the systemd user session and dbus
     local env_vars_to_import = "DISPLAY WAYLAND_DISPLAY"
-    local my_env_vars_to_import = "XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_SIZE XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_CURRENT_SESSION XDG_SESSION_DESKTOP LIBSEAT_BACKEND GDK_BACKEND QT_QPA_PLATFORM SDL_VIDEODRIVER QT_QPA_PLATFORMTHEME MOZ_ENABLE_WAYLAND WINIT_UNIX_BACKEND _JAVA_AWT_WM_NONREPARENTING XMODIFIERS QT_IM_MODULE QT_IM_MODULES QT5_IM_MODULE SDL_IM_MODULE GLFW_IM_MODULE"
+    local my_env_vars_to_import = "XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_SIZE XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP LIBSEAT_BACKEND GDK_BACKEND QT_QPA_PLATFORM SDL_VIDEODRIVER QT_QPA_PLATFORMTHEME MOZ_ENABLE_WAYLAND _JAVA_AWT_WM_NONREPARENTING XMODIFIERS QT_IM_MODULE QT_IM_MODULES SDL_IM_MODULE GLFW_IM_MODULE"
     hl.exec_cmd("systemctl --user import-environment " .. env_vars_to_import .. " " .. my_env_vars_to_import)
     hl.exec_cmd("dbus-update-activation-environment --systemd " .. env_vars_to_import .. " " .. my_env_vars_to_import)
 
@@ -119,7 +119,6 @@ hl.env("HYPRCURSOR_SIZE", "32")
 
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
-hl.env("XDG_CURRENT_SESSION", "Hyprland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("LIBSEAT_BACKEND", "logind")
 hl.env("GDK_BACKEND", "wayland,x11,*")
@@ -127,14 +126,12 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("SDL_VIDEODRIVER", "wayland,x11")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")  -- Has effect also for Qt6 (no need to be qt6ct)
 hl.env("MOZ_ENABLE_WAYLAND", "1")
-hl.env("WINIT_UNIX_BACKEND", "x11")
 hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 
 -- Input method
 hl.env("XMODIFIERS", "@im=fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULES", "wayland;fcitx;ibus")
-hl.env("QT5_IM_MODULE", "fcitx")
 hl.env("SDL_IM_MODULE", "fcitx")
 hl.env("GLFW_IM_MODULE", "ibus")
 
@@ -164,7 +161,6 @@ hl.permission({ binary = "/usr/bin/wayvnc", type = "screencopy", mode = "allow" 
 hl.permission({ binary = "/usr/bin/wayvnc", type = "cursorpos", mode = "allow" })
 hl.permission({ binary = "/usr/bin/hyprpicker", type = "screencopy", mode = "allow" })
 hl.permission({ binary = "/usr/bin/grim", type = "screencopy", mode = "allow" })
-hl.permission({ binary = "/usr/bin/grimblast", type = "screencopy", mode = "allow" })
 hl.permission({ binary = "/usr/lib(exec)?/xdg-desktop-portal-hyprland", type = "screencopy", mode = "allow" })
 
 
@@ -249,8 +245,6 @@ hl.config({
             render_titles = true,
             text_offset = 0,
             text_padding = 6,
-            rounding = 10,
-            round_only_edges = true,
             gradient_rounding = 10,
             gradient_round_only_edges = true,
             text_color = "rgba(000000cc)",
