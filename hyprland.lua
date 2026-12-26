@@ -55,7 +55,7 @@ local menu       = rofi .. " -modi drun##run -show drun -show-icons -drun-show-a
 hl.on("hyprland.start", function()
     -- Import specific environment variables into the systemd user session and dbus
     local env_vars_to_import = "DISPLAY WAYLAND_DISPLAY"
-    local my_env_vars_to_import = "XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_SIZE XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP LIBSEAT_BACKEND GDK_BACKEND QT_QPA_PLATFORM SDL_VIDEODRIVER QT_QPA_PLATFORMTHEME MOZ_ENABLE_WAYLAND WINIT_UNIX_BACKEND _JAVA_AWT_WM_NONREPARENTING XMODIFIERS QT_IM_MODULE QT_IM_MODULES SDL_IM_MODULE GLFW_IM_MODULE"
+    local my_env_vars_to_import = "XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_SIZE XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP LIBSEAT_BACKEND GDK_BACKEND QT_QPA_PLATFORM SDL_VIDEODRIVER QT_QPA_PLATFORMTHEME MOZ_ENABLE_WAYLAND _JAVA_AWT_WM_NONREPARENTING XMODIFIERS QT_IM_MODULE QT_IM_MODULES SDL_IM_MODULE GLFW_IM_MODULE"
     hl.exec_cmd("systemctl --user import-environment " .. env_vars_to_import .. " " .. my_env_vars_to_import)
     hl.exec_cmd("dbus-update-activation-environment --systemd " .. env_vars_to_import .. " " .. my_env_vars_to_import)
 
@@ -126,7 +126,6 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("SDL_VIDEODRIVER", "wayland,x11")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")  -- Has effect also for Qt6 (no need to be qt6ct)
 hl.env("MOZ_ENABLE_WAYLAND", "1")
-hl.env("WINIT_UNIX_BACKEND", "x11")
 hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 
 -- Input method
