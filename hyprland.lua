@@ -580,6 +580,9 @@ bind({mainMod, "CONTROL", "R"}, hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/h
 bind({mainMod, "CONTROL", "N"}, hl.dsp.exec_cmd("swaync-client -t"))
 bind({mainMod, "CONTROL", "D"}, hl.dsp.exec_cmd("swaync-client --close-latest"))
 
+-- Idle inhibitor (the number matches "signal" of idle_inhibitor in the waybar config)
+bind({mainMod, "I"}, hl.dsp.exec_cmd("pkill -SIGRTMIN+8 -x waybar"))
+
 -- Audio control
 bind({"XF86AudioRaiseVolume"}, hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),     { locked = true, repeating = true })
 bind({"XF86AudioLowerVolume"}, hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),     { locked = true, repeating = true })
