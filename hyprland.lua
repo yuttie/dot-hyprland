@@ -690,7 +690,7 @@ hl.window_rule({
 -- Firefox's own notification windows
 hl.window_rule({ tag = "+firefox-notification", match = { class = "^(firefox)$", title = "^()$" } })
 hl.window_rule({ match = { tag = "firefox-notification" }, float = true })
-hl.window_rule({ match = { tag = "firefox-notification" }, move = "100%-w-20 20" })
+hl.window_rule({ match = { tag = "firefox-notification" }, move = "monitor_w-window_w-20 20" })
 hl.window_rule({ match = { tag = "firefox-notification" }, pin = true })
 hl.window_rule({ match = { tag = "firefox-notification" }, no_initial_focus = true })
 hl.window_rule({ match = { tag = "firefox-notification" }, suppress_event = "activate activatefocus" })
