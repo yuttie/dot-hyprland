@@ -653,7 +653,7 @@ hl.window_rule({ float = true, match = { class = "^(org.pipewire.Helvum)$" } })
 hl.window_rule({ float = true, match = { title = "^(New Text Note — Okular)$" } })
 hl.window_rule({ float = true, match = { class = "^(blender-5.0)$" } })
 hl.window_rule({ float = true, match = { class = "^(wdisplays)$" } })
-hl.window_rule({ float = true, match = { class = "^(geeqie)$", title = "(Move - Geeqie)" } })
+hl.window_rule({ float = true, match = { class = "^(org.geeqie.Geeqie)$", title = "(Move - Geeqie)" } })
 hl.window_rule({ float = true, match = { class = "^(nemo)$", title = "^(.*Properties)$" } })
 hl.window_rule({ float = true, match = { class = "^(org.inkscape.Inkscape)$", title = "(SVG Input)" } })
 hl.window_rule({ float = true, match = { class = "^()$", title = "(Picture in picture)" } })  -- Chrome's picture in picture window
