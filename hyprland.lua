@@ -93,10 +93,8 @@ hl.on("hyprland.start", function()
 
     -- Apps
     hl.exec_cmd("xrdb -load ~/.Xresources")
-    hl.exec_cmd("pasystray")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
-    hl.exec_cmd("dropbox")
     hl.exec_cmd("1password --silent")
     hl.exec_cmd("slack --startup")
 end)
