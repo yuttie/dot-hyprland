@@ -563,9 +563,10 @@ bind({mainMod, "Print"},            hl.dsp.exec_cmd(grimblast .. " output - | " 
 bind({         "SHIFT", "Print"},   hl.dsp.exec_cmd(grimblast .. " active - | " .. cwebp .. " -o ~/Pictures/active_$(date +%Y-%m-%d-%H%M%S).webp -- -"))
 bind({         "CONTROL", "Print"}, hl.dsp.exec_cmd(grimblast .. " area   - | " .. cwebp .. " -o ~/Pictures/area_$(date +%Y-%m-%d-%H%M%S).webp   -- -"))
 -- OCR. Each step runs only if the previous one succeeded, because wl-copy
--- clears the clipboard when it gets no input.
+-- clears the clipboard when it gets no input. Without
+-- preserve_interword_spaces, Tesseract puts spaces inside Japanese text.
 bind({         "CONTROL", "SHIFT", "Print"}, hl.dsp.exec_cmd(
-    'area=$(slurp) && text=$(grim -g "$area" -t ppm - | tesseract -l eng stdin stdout) && ' ..
+    'area=$(slurp) && text=$(grim -g "$area" -t ppm - | tesseract -l jpn+eng -c preserve_interword_spaces=1 stdin stdout) && ' ..
     '[ -n "$text" ] && printf %s "$text" | wl-copy'))
 
 -- Rofi
