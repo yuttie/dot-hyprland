@@ -587,10 +587,10 @@ bind({mainMod, "CONTROL", "D"}, hl.dsp.exec_cmd("swaync-client --close-latest"))
 bind({mainMod, "I"}, hl.dsp.exec_cmd("pkill -SIGRTMIN+8 -x waybar"))
 
 -- Audio control
-bind({"XF86AudioRaiseVolume"}, hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),     { locked = true, repeating = true })
-bind({"XF86AudioLowerVolume"}, hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),     { locked = true, repeating = true })
-bind({"XF86AudioMute"},        hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"),     { locked = true })
-bind({"XF86AudioMicMute"},     hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
+bind({"XF86AudioRaiseVolume"}, hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+bind({"XF86AudioLowerVolume"}, hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),        { locked = true, repeating = true })
+bind({"XF86AudioMute"},        hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"),        { locked = true })
+bind({"XF86AudioMicMute"},     hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"),    { locked = true })
 
 -- Debug
 bind({mainMod, "F12"}, hl.dsp.exec_cmd("hyprctl -j activewindow | wl-copy"))
