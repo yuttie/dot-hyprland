@@ -1,10 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-# Print the value of a Python expression, or the error that it raises
+# Print the value of a Python expression, or the error that it raises. Names
+# from math need no prefix. pow is the built-in one, which keeps integers exact
 evaluate() {
     python - "$1" << 'EOF'
 import math, sys
+from math import *
+from builtins import pow
 
 try:
     print(eval(sys.argv[1]))
