@@ -517,6 +517,9 @@ bind({mainMod, "CONTROL", "H"}, hl.dsp.window.move({ direction = "l", group_awar
 bind({mainMod, "CONTROL", "L"}, hl.dsp.window.move({ direction = "r", group_aware = true }))
 bind({mainMod, "CONTROL", "K"}, hl.dsp.window.move({ direction = "u", group_aware = true }))
 bind({mainMod, "CONTROL", "J"}, hl.dsp.window.move({ direction = "d", group_aware = true }))
+-- Only move-to-workspace.sh uses this module. Loading it here makes Hyprland
+-- watch the file and reload when it changes
+require("lib.window")
 bind({mainMod, "M"},                     hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/move-to-workspace.sh"))
 bind({mainMod, "SHIFT", "M"},            hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/move-to-workspace.sh --follow"))
 bind({mainMod, "CONTROL", "M"},          hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/move-to-workspace.sh --single"))
