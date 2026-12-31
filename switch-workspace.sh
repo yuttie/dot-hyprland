@@ -32,8 +32,8 @@ if [ -z "${ROFI_RETV:-}" ]; then
     done
     # While rofi is open, Hyprland refuses to focus a window, and when rofi
     # closes, it focuses the last window on the monitor rofi was on. So the
-    # run that rofi makes for the choice only writes down what to dispatch,
-    # and this one dispatches it after rofi has closed.
+    # run that rofi makes for the choice only writes down the Lua to run,
+    # and this one runs it after rofi has closed.
     CHOICE="$(mktemp)"
     trap 'rm -f "$CHOICE"' EXIT
     export CHOICE
@@ -44,7 +44,7 @@ if [ -z "${ROFI_RETV:-}" ]; then
         -kb-custom-1 Alt+b
     # Nothing is written if the menu is cancelled.
     if [ -s "$CHOICE" ]; then
-        hyprctl dispatch "$(cat "$CHOICE")" > /dev/null
+        hyprctl eval "$(cat "$CHOICE")" > /dev/null
     fi
     exit
 fi
@@ -68,9 +68,19 @@ case "$ROFI_RETV" in
             # a selector such as "next".
             TARGET="name:$1"
         fi
-        # Rofi would show anything printed here as a new list instead of
+        WS="$(lua_quote "$TARGET")"
+        # Rofi would show anything printed to it as a new list instead of
         # closing.
-        echo "hl.dsp.focus({ workspace = $(lua_quote "$TARGET"), on_current_monitor = $HERE })" > "$CHOICE"
+        {
+            if [ "$HERE" = true ]; then
+                # If the workspace is visible on another monitor, focusing
+                # it with on_current_monitor swaps it with the one visible
+                # here. Moving it here first leaves that one in place. A
+                # workspace yet to be created cannot be moved.
+                echo "if hl.get_workspace($WS) then hl.dispatch(hl.dsp.workspace.move({ workspace = $WS, monitor = 'current' })) end"
+            fi
+            echo "hl.dispatch(hl.dsp.focus({ workspace = $WS, on_current_monitor = $HERE }))"
+        } > "$CHOICE"
         exit 0
         ;;
     10) HERE="$(toggle "$HERE")" ;;
