@@ -30,11 +30,23 @@ if [ -z "${ROFI_RETV:-}" ]; then
             *) echo "Usage: $0 [--here]" >&2; exit 2 ;;
         esac
     done
+    # While rofi is open, Hyprland refuses to focus a window, and when rofi
+    # closes, it focuses the last window on the monitor rofi was on. So the
+    # run that rofi makes for the choice only writes down what to dispatch,
+    # and this one dispatches it after rofi has closed.
+    CHOICE="$(mktemp)"
+    trap 'rm -f "$CHOICE"' EXIT
+    export CHOICE
     # The script inherits rofi's environment, so this seeds its first run.
     export ROFI_DATA="$HERE"
-    exec rofi -show switch -modi "switch:$0" \
+    rofi -show switch -modi "switch:$0" \
         -kb-move-word-back Control+Left \
         -kb-custom-1 Alt+b
+    # Nothing is written if the menu is cancelled.
+    if [ -s "$CHOICE" ]; then
+        hyprctl dispatch "$(cat "$CHOICE")" > /dev/null
+    fi
+    exit
 fi
 
 HERE="$ROFI_DATA"
@@ -58,7 +70,7 @@ case "$ROFI_RETV" in
         fi
         # Rofi would show anything printed here as a new list instead of
         # closing.
-        hyprctl dispatch "hl.dsp.focus({ workspace = $(lua_quote "$TARGET"), on_current_monitor = $HERE })" > /dev/null
+        echo "hl.dsp.focus({ workspace = $(lua_quote "$TARGET"), on_current_monitor = $HERE })" > "$CHOICE"
         exit 0
         ;;
     10) HERE="$(toggle "$HERE")" ;;
